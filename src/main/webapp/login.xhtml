@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Like Hero To Zero - Wissenschaftler-Login</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 20px 40px; background-color: #f8f9fa; }
+        .login-card { max-width: 400px; margin: 60px auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+        .title { color: #28a745; margin-top: 0; }
+    </style>
+</h:head>
+
+<h:body>
+
+    <div class="login-card">
+        <h2 class="title">Wissenschaftler-Login</h2>
+
+        <h:form id="loginForm">
+            <p:panelGrid columns="1" layout="grid" styleClass="ui-noborder">
+                <p:outputLabel for="username" value="Benutzername:" />
+                <p:inputText id="username" placeholder="Benutzername" style="width: 100%;" />
+
+                <p:outputLabel for="password" value="Passwort:" />
+                <p:password id="password" placeholder="Passwort" style="width: 100%;" />
+            </p:panelGrid>
+
+            <div style="margin-top: 15px; display: flex; justify-content: space-between;">
+                <p:button value="Zurück" outcome="index.xhtml" styleClass="ui-button-secondary" icon="pi pi-arrow-left" />
+                <p:commandButton value="Anmelden" icon="pi pi-sign-in" styleClass="ui-button-success" />
+            </div>
+        </h:form>
+    </div>
+
+</h:body>
+</html>
