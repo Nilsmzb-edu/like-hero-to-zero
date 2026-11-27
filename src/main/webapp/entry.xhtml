@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Like Hero To Zero - Datenerfassung</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 20px 40px; background-color: #f8f9fa; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #28a745; padding-bottom: 10px; margin-bottom: 20px; }
+        .title { color: #28a745; margin: 0; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    </style>
+</h:head>
+
+<h:body>
+
+    <div class="header">
+        <div>
+            <h1 class="title">Datenpflege für Wissenschaftler</h1>
+            <h:outputText value="Angemeldet als: #{loginController.currentUser.firstName} #{loginController.currentUser.lastName}"
+                          rendered="#{loginController.loggedIn}" />
+        </div>
+        <div>
+            <h:form style="display: flex; gap: 10px;">
+                <p:button value="Öffentliche Ansicht" outcome="index.xhtml" icon="pi pi-globe" styleClass="ui-button-secondary" />
+                <p:commandButton value="Abmelden" action="#{loginController.logout}" ajax="false"
+                                 icon="pi pi-sign-out" styleClass="ui-button-danger" />
+            </h:form>
+        </div>
+    </div>
+
+    <div class="card">
+        <h:form id="entryForm">
+            <h3 style="margin-top: 0;">#{dataEntryController.editMode ? 'Datensatz korrigieren' : 'Neuen Emissionswert erfassen'}</h3>
+            <p:messages id="messages" showDetail="true" closable="true" />
+
+            <p:panelGrid columns="4" layout="grid" styleClass="ui-noborder">
+                <p:outputLabel for="countryName" value="Land:" />
+                <p:inputText id="countryName" value="#{dataEntryController.currentRecord.countryName}"
+                             required="true" requiredMessage="Bitte ein Land angeben." placeholder="z. B. Deutschland" />
+
+                <p:outputLabel for="countryCode" value="Ländercode (ISO-3):" />
+                <p:inputText id="countryCode" value="#{dataEntryController.currentRecord.countryCode}"
+                             maxlength="3" placeholder="z. B. DEU" />
+
+                <p:outputLabel for="year" value="Jahr:" />
+                <p:inputNumber id="year" value="#{dataEntryController.currentRecord.year}"
+                               decimalPlaces="0" thousandSeparator=""
+                               required="true" requiredMessage="Bitte ein Jahr angeben." />
+
+                <p:outputLabel for="emissionsKt" value="CO2-Emissionen (kt):" />
+                <p:inputNumber id="emissionsKt" value="#{dataEntryController.currentRecord.emissionsKt}"
+                               decimalPlaces="1" minValue="0"
+                               required="true" requiredMessage="Bitte einen CO2-Wert angeben." />
+            </p:panelGrid>
+
+            <div style="margin-top: 15px; display: flex; gap: 10px;">
+                <p:commandButton value="#{dataEntryController.editMode ? 'Änderungen speichern' : 'Datensatz speichern'}"
+                                 action="#{dataEntryController.save}"
+                                 update=":entryForm :recordsForm"
+                                 icon="pi pi-save" styleClass="ui-button-success" />
+                <p:commandButton value="Abbrechen"
+                                 action="#{dataEntryController.resetForm}"
+                                 process="@this" update=":entryForm :recordsForm"
+                                 rendered="#{dataEntryController.editMode}"
+                                 icon="pi pi-times" styleClass="ui-button-secondary" />
+            </div>
+        </h:form>
+    </div>
+
+    <div class="card">
+        <h:form id="recordsForm">
+            <h3 style="margin-top: 0;">Vorhandene Datensätze</h3>
+            <p:dataTable id="recordsTable" var="record" value="#{dataEntryController.records}"
+                         paginator="true" rows="10" emptyMessage="Keine Datensätze vorhanden.">
+
+                <p:column headerText="Land" sortBy="#{record.countryName}">
+                    <h:outputText value="#{record.countryName}" style="font-weight: bold;" />
+                </p:column>
+
+                <p:column headerText="Ländercode" style="width: 120px; text-align: center;">
+                    <h:outputText value="#{record.countryCode}" />
+                </p:column>
+
+                <p:column headerText="Jahr" sortBy="#{record.year}" style="width: 100px; text-align: center;">
+                    <h:outputText value="#{record.year}" />
+                </p:column>
+
+                <p:column headerText="CO2-Emissionen (in kt)" sortBy="#{record.emissionsKt}" style="text-align: right;">
+                    <h:outputText value="#{record.emissionsKt}">
+                        <f:convertNumber pattern="#,##0.0" />
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Aktion" style="width: 140px; text-align: center;">
+                    <p:commandButton value="Bearbeiten" action="#{dataEntryController.edit(record)}"
+                                     process="@this" update=":entryForm"
+                                     icon="pi pi-pencil" styleClass="ui-button-sm" />
+                </p:column>
+
+            </p:dataTable>
+        </h:form>
+    </div>
+
+</h:body>
+</html>
