@@ -22,7 +22,17 @@
             <p>Transparente weltweite Treibhausgas- und CO2-Emissionsdaten</p>
         </div>
         <div>
-            <p:button value="Wissenschaftler-Login" outcome="login.xhtml" icon="pi pi-sign-in" styleClass="ui-button-success" />
+            <h:form style="display: flex; gap: 10px;">
+                <p:button value="Wissenschaftler-Login" outcome="login.xhtml"
+                          rendered="#{not loginController.loggedIn}"
+                          icon="pi pi-sign-in" styleClass="ui-button-success" />
+                <p:button value="Zur Datenpflege" outcome="entry.xhtml"
+                          rendered="#{loginController.loggedIn}"
+                          icon="pi pi-pencil" styleClass="ui-button-success" />
+                <p:commandButton value="Abmelden" action="#{loginController.logout}" ajax="false"
+                                 rendered="#{loginController.loggedIn}"
+                                 icon="pi pi-sign-out" styleClass="ui-button-danger" />
+            </h:form>
         </div>
     </div>
 
